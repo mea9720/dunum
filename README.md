@@ -32,13 +32,13 @@
 
 ### 1. الواجهة العامة والخريطة التفاعلية
 * **خريطة سوريا واستعراض المحافظات والرف العقاري الذكي:**
-  ![الخريطة الرئيسية والرف العقاري](docs/screenshots/1-home-syria-map.jpg)
+  ![الخريطة الرئيسية والرف العقاري](docs/screenshots/1-home-syria-map.png)
 
 * **التركيز على نطاق المحافظة وتصفية المخططات:**
-  ![تحديد المحافظة على الخريطة](docs/screenshots/2-home-select-city.jpg)
+  ![تحديد المحافظة على الخريطة](docs/screenshots/2-home-select-city.png)
 
 * **تحديد محضر على الخريطة وعرض بطاقة المواصفات وطلب الحجز:**
-  ![تفاصيل المحضر المحدد وطلب الحجز](docs/screenshots/3-home-map-selected-realty.jpg)
+  ![تفاصيل المحضر المحدد وطلب الحجز](docs/screenshots/3-home-map-selected-realty.png)
 
 ### 2. لوحة تحكم الإدارة وإدارة الأصول الجغرافية
 * **نظرة عامة وتحليل أداء المنصة اللحظي:**
@@ -48,7 +48,7 @@
   ![قائمة المحاضر](docs/screenshots/5-admin-dashboard-plots.png)
 
 * **محرر الخرائط ورسم حدود المحاضر هندسياً:**
-  ![محرر الخرائط ورسم المحاضر](docs/screenshots/6-admin-dashboard-map-editor.jpg)
+  ![محرر الخرائط ورسم المحاضر](docs/screenshots/6-admin-dashboard-map-editor.png)
 
 ### 3. الدورة التجارية وإدارة العملاء والمكاتب والتقارير
 * **سجل الحجوزات ومعالجة حالات الطلبات:**
@@ -103,3 +103,27 @@ docker run --name dunum-postgis \
   -e POSTGRES_DB=dunum \
   -p 5433:5432 \
   -d postgis/postgis:17-3.5
+
+
+
+```bash
+DB_CONNECTION=pgsql
+DB_HOST=127.0.0.1
+DB_PORT=5433
+DB_DATABASE=dunum
+DB_USERNAME=postgres
+DB_PASSWORD=postgres
+3. تثبيت الحزم وتشغيل الترحيلات والبيانات التجريبية
+```bash
+composer install
+npm install
+php artisan config:clear
+php artisan migrate
+php artisan db:seed
+(أو تشغيل Seeder تجريبي مخصص مثل php artisan db:seed --class=DemoDataSeeder بعد التأكد من تطابق الحقول والقيود).
+
+4. تشغيل خوادم التطوير
+```bash
+php artisan serve
+npm run dev
+
